@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Objectif 100K/Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b10; --bg-2:#0c131b; --card:#101a24; --card-hover:#142331;
+  --line:#1c2e3d; --line-soft:#15242f; --ink:#eaf2f4; --muted:#8198a6;
+  --faint:#56707f; --gold:#f4c430; --gold-dim:#7a6418; --teal:#19e3b1;
+  --teal-dim:#0d5e49; --done:#3c5364;
+  --shadow:0 1px 0 rgba(255,255,255,0.03), 0 8px 30px rgba(0,0,0,0.4);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:radial-gradient(1200px 600px at 50% -200px, rgba(244,196,48,0.07), transparent 60%),var(--bg);
+  color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+header{padding:64px 0 28px;text-align:center}
+.eyebrow{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.3em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(52px,12vw,104px);
+  line-height:0.92;letter-spacing:-0.03em}
+h1 .k{color:var(--gold)}
+h1 .unit{display:block;font-size:clamp(15px,3vw,20px);font-weight:500;letter-spacing:0.42em;
+  color:var(--muted);margin-top:14px;text-transform:uppercase}
+.intro{max-width:580px;margin:26px auto 0;color:var(--muted);font-size:15px}
+.intro b{color:var(--ink);font-weight:600}
+.mission-stats{display:flex;gap:0;justify-content:center;margin:34px auto 0;max-width:620px;
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg-2)}
+.ms{flex:1;padding:16px 8px;text-align:center;border-right:1px solid var(--line-soft)}
+.ms:last-child{border-right:none}
+.ms-num{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:var(--gold);
+  font-variant-numeric:tabular-nums}
+.ms-lab{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.1em;color:var(--faint);
+  text-transform:uppercase;margin-top:4px}
+.dash{position:sticky;top:0;z-index:50;background:rgba(7,11,16,0.82);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin-top:40px}
+.dash-inner{max-width:880px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:18px}
+.live{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--teal);
+  box-shadow:0 0 10px var(--teal);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.live span{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.12em;
+  color:var(--faint);text-transform:uppercase}
+.track{flex:1;height:7px;border-radius:7px;background:var(--bg-2);overflow:hidden;border:1px solid var(--line-soft)}
+.track-fill{height:100%;width:0%;border-radius:7px;
+  background:linear-gradient(90deg,var(--teal-dim),var(--teal));transition:width .5s cubic-bezier(.4,0,.2,1)}
+.pct{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;color:var(--teal);
+  min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+main{padding:40px 0 80px}
+.tier{margin-bottom:14px;border:1px solid var(--line);border-radius:16px;
+  background:linear-gradient(180deg,var(--bg-2),var(--bg));overflow:hidden;box-shadow:var(--shadow);
+  transition:border-color .2s}
+.tier.complete{border-color:var(--teal-dim)}
+.tier-head{display:flex;align-items:center;gap:16px;padding:22px 24px;cursor:pointer;
+  user-select:none;transition:background .15s}
+.tier-head:hover{background:var(--card)}
+.tier-rev{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:var(--gold);
+  background:rgba(244,196,48,0.08);border:1px solid var(--gold-dim);padding:5px 11px;border-radius:8px;
+  white-space:nowrap;font-variant-numeric:tabular-nums}
+.tier.complete .tier-rev{color:var(--teal);background:rgba(25,227,177,0.08);border-color:var(--teal-dim)}
+.tier-meta{flex:1;min-width:0}
+.tier-title{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:18px;letter-spacing:-0.01em;
+  display:flex;align-items:center;gap:9px}
+.check-badge{width:18px;height:18px;border-radius:50%;background:var(--teal);display:none;
+  align-items:center;justify-content:center;flex-shrink:0}
+.tier.complete .check-badge{display:inline-flex}
+.check-badge svg{width:11px;height:11px}
+.tier-sub{font-size:13px;color:var(--muted);margin-top:2px}
+.tier-prog{font-family:'Space Mono',monospace;font-size:12px;color:var(--faint);white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+.chev{width:18px;height:18px;flex-shrink:0;transition:transform .25s;color:var(--faint)}
+.tier.open .chev{transform:rotate(180deg)}
+.tier-body{display:none;padding:0 24px 22px}
+.tier.open .tier-body{display:block}
+.targets{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 18px}
+.target{display:flex;flex-direction:column;gap:2px;background:var(--bg-2);border:1px solid var(--line-soft);
+  border-radius:9px;padding:9px 13px;min-width:0}
+.target-lab{font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:0.08em;color:var(--faint);
+  text-transform:uppercase}
+.target-val{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;color:var(--ink);
+  font-variant-numeric:tabular-nums}
+.tier-why{font-size:13px;color:var(--muted);border-left:2px solid var(--gold-dim);
+  padding:8px 0 8px 14px;margin:0 0 16px 2px}
+.tier-why b{color:var(--gold);font-weight:600}
+.item{display:flex;gap:13px;align-items:flex-start;padding:12px 14px;border-radius:11px;
+  cursor:pointer;transition:background .14s;margin-bottom:3px}
+.item:hover{background:var(--card-hover)}
+.box{flex-shrink:0;margin-top:1px;width:20px;height:20px;border-radius:6px;border:1.5px solid #335067;
+  background:transparent;display:flex;align-items:center;justify-content:center;transition:.16s}
+.box svg{width:12px;height:12px;opacity:0;transform:scale(.4);transition:.18s}
+.item.checked .box{background:var(--teal);border-color:var(--teal)}
+.item.checked .box svg{opacity:1;transform:scale(1)}
+.itext{flex:1;min-width:0}
+.ilabel{display:block;font-size:14.5px;font-weight:500;color:var(--ink);line-height:1.4;transition:.15s}
+.idesc{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+.item.checked .ilabel{color:var(--done);text-decoration:line-through;text-decoration-color:var(--teal-dim)}
+.item.checked .idesc{color:#2e424f}
+.tool{display:inline-block;font-family:'Space Mono',monospace;font-size:11px;color:var(--teal);margin-top:5px}
+.tool::before{content:"\2192 ";color:var(--teal-dim)}
+.tag{display:inline-block;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.08em;
+  color:var(--gold);border:1px solid var(--gold-dim);border-radius:5px;padding:1px 6px;margin-left:7px;
+  vertical-align:middle;text-transform:uppercase}
+footer{border-top:1px solid var(--line);padding:30px 0 60px;text-align:center}
+.reset{font-family:'Space Mono',monospace;font-size:12px;color:var(--muted);background:transparent;
+  border:1px solid var(--line);border-radius:9px;padding:9px 16px;cursor:pointer;transition:.15s}
+.reset:hover{color:var(--gold);border-color:var(--gold-dim)}
+.note{margin-top:18px;font-size:11px;color:var(--faint);line-height:1.6;max-width:540px;
+  margin-left:auto;margin-right:auto}
+.celebrate .pct{animation:bigpop .6s ease}
+@keyframes bigpop{40%{transform:scale(1.3);color:var(--gold)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:560px){
+  .dash-inner{gap:11px}.live span{display:none}.tier-prog{display:none}
+  .tier-head{padding:18px 16px;gap:11px}.tier-body{padding:0 14px 18px}
+  .ms-num{font-size:18px}.target{flex:1 1 calc(50% - 8px)}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Mission &middot; DTC Scaling Roadmap</p>
+    <h1>OBJECTIF&nbsp;<span class="k">100K</span><span class="unit">Euros / Jour</span></h1>
+    <p class="intro">La feuille de route compl&egrave;te, par paliers de revenus, reconstruite &agrave; partir des <b>process r&eacute;els</b> et des <b>benchmarks 2026</b> des marques qui ont scal&eacute; : Gymshark, Ridge, Skims, Mejuri. Chaque palier a ses m&eacute;triques cibles. On ne saute aucun niveau.</p>
+    <div class="mission-stats">
+      <div class="ms"><div class="ms-num" id="ms-done">0</div><div class="ms-lab">Actions faites</div></div>
+      <div class="ms"><div class="ms-num" id="ms-tiers">0/6</div><div class="ms-lab">Paliers valid&eacute;s</div></div>
+      <div class="ms"><div class="ms-num">100K</div><div class="ms-lab">Cible &euro;/jour</div></div>
+    </div>
+  </div>
+</header>
+<div class="dash">
+  <div class="dash-inner">
+    <div class="live"><span class="dot"></span><span>Progression mission</span></div>
+    <div class="track"><div class="track-fill" id="fill"></div></div>
+    <div class="pct" id="pct">0%</div>
+  </div>
+</div>
+<main><div class="wrap" id="tiers"></div></main>
+<footer>
+  <div class="wrap">
+    <button class="reset" id="reset">R&eacute;initialiser la mission</button>
+    <p class="note">Progression sauvegard&eacute;e localement sur cet appareil. &laquo; 100K/jour &raquo; &asymp; 3M&euro;/mois : niveau d'une marque &eacute;tablie, atteint par paliers &mdash; pas en lan&ccedil;ant. Les m&eacute;triques cibles sont des benchmarks DTC 2026, &agrave; adapter &agrave; ta verticale. R&eacute;f&eacute;rence strat&eacute;gique, pas une promesse de r&eacute;sultat.</p>
+  </div>
+</footer>
+<script>
+const CHECK='<svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7.2L5.6 10.3 11.5 3" stroke="#070b10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CHECKW='<svg viewBox="0 0 14 14" fill="none"><path d="M2.5 7.2L5.6 10.3 11.5 3" stroke="#070b10" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const TIERS=[
+{rev:"0 \u20ac/j",title:"Fondations",sub:"Avant le premier euro \u2014 verrouiller ce qui rend le scaling possible",
+ targets:[["Marge brute","\u2265 60 %"],["CVR seuil","2,5 %"],["LTV:CAC","viser 3:1"]],
+ why:"Les marques qui scalent partagent <b>40 %+ de marge brute</b> (Gymshark, Skims : 60-70 %). En dessous, le scaling est math\u00e9matiquement impossible : <b>ROAS d'\u00e9quilibre = 1 \u00f7 marge</b>. \u00c0 60 % de marge tu \u00e9quilibres \u00e0 1,67 ; \u00e0 40 %, il te faut d\u00e9j\u00e0 2,5.",
+ items:[
+  ["Choisir un produit \u00e0 marge brute \u2265 60 %","C'est le seuil qui finance la pub \u00e0 l'\u00e9chelle. Calcule : (AOV \u00d7 marge) \u2212 frais paiement \u2212 livraison = CAC max sur 1re commande.","Calculateur de marge contributive","Marge"],
+  ["Verrouiller un positionnement \u00ab challenger \u00bb niche","Mejuri (bijoux pour soi), Ridge (wallet minimaliste), Gymshark (le pratiquant lambda) : chacun a refus\u00e9 les conventions de son secteur.","",""],
+  ["Construire une boutique Shopify rapide, mobile-first","Mobile = 73-80 % du trafic mais convertit 2\u00d7 moins que desktop. Chaque seconde de chargement compte.","Shopify + th\u00e8me rapide (Dawn)",""],
+  ["Installer pixel Meta + TikTok + GA4 d\u00e8s le jour 1","Sans tracking propre, tu pilotes \u00e0 l'aveugle. La data first-party est ton actif le plus durable.","",""],
+  ["Pr\u00e9parer 3 angles marketing distincts","Un m\u00eame produit, plusieurs douleurs r\u00e9solues. Tu ne sais pas encore lequel gagne \u2014 tu testeras.","",""],
+  ["D\u00e9finir ton CAC maximum et ton ROAS d'\u00e9quilibre","CAC moyen DTC 2026 : 45-70 $ (pet 23 $, beaut\u00e9 42 $, fashion 37 $). Connais ton plafond avant de d\u00e9penser.","Break-even ROAS calculator",""]
+ ]},
+{rev:"0 \u2192 1K \u20ac/j",title:"Validation produit-march\u00e9",sub:"Prouver que des inconnus paient, sans budget",
+ targets:[["CVR cible","\u2265 2 %"],["Test","2 semaines"],["Budget/cr\u00e9a","5-20 \u20ac/j"]],
+ why:"Avant la pub \u00e0 grande \u00e9chelle, les challengers ont valid\u00e9 <b>organiquement</b>. On cherche le signal de product-market fit. Rep\u00e8re : <b>CVR &lt; P25 de ta verticale = probl\u00e8me</b> de page ou de trafic. Top stores convertissent \u00e0 4,7 %+.",
+ items:[
+  ["Produire 20-30 cr\u00e9atives UGC brutes","Gymshark scale avec du contenu authentique, pas du studio : vraies personnes, vrais r\u00e9sultats. Le volume cr\u00e9atif EST la strat\u00e9gie.","Foreplay (analyse de cr\u00e9atives)","UGC"],
+  ["Tester 5 produits / angles en parall\u00e8le","15-25 produits max en boutique, test agressif 2 semaines, on garde le top 3. Coupe les perdants vite.","",""],
+  ["Lancer la pub \u00e0 petit budget par cr\u00e9ative","On d\u00e9marre \u00e0 5-20 \u20ac/jour par cr\u00e9ative. On cherche le signal de conversion, pas la rentabilit\u00e9 imm\u00e9diate.","Meta Ads + TikTok Ads",""],
+  ["Suivre CTR, taux d'ajout panier, CPA par angle","TikTok CTR ref : 0,6-0,8 %, CVR 1,1-1,9 %. ATC sous 5 % = page produit \u00e0 retravailler.","",""],
+  ["Optimiser la page produit (ATC > 10 %)","B\u00e9n\u00e9fice clair, imagerie qualit\u00e9, prix visible, bouton ATC pro\u00e9minent : c'est ce qui s\u00e9pare les tops.","",""],
+  ["Isoler LE couple produit/angle gagnant","Quand un couple sort du lot sur la conversion, tu as ton point d'appui pour tout le reste.","",""]
+ ]},
+{rev:"1K \u2192 5K \u20ac/j",title:"Moteur d'acquisition",sub:"Transformer le signal en machine r\u00e9p\u00e9table",
+ targets:[["ROAS prospect.","2,2:1+"],["Cr\u00e9atives/sem","10-20"],["LTV:CAC","\u2265 3:1"]],
+ why:"Ridge a b\u00e2ti son acquisition sur le <b>volume de cr\u00e9ateurs</b> (5 000 sponsorships YouTube \u2192 60M$+). Gymshark fait tourner <b>400+ pubs actives/jour</b>. \u00c0 ce palier, le jeu = volume cr\u00e9atif + rigueur d'attribution. ROAS Meta prospecting ref : 2,2:1.",
+ items:[
+  ["Industrialiser la production cr\u00e9ative","Le volume de variations est la meilleure fa\u00e7on de trouver de nouveaux gagnants. Vise 10-20 nouvelles cr\u00e9atives/semaine.","Foreplay / Atria","Volume"],
+  ["Construire des landing pages par intention","Gymshark adapte la page \u00e0 la source du clic : pub running \u2192 specs techniques. R\u00e9duit l'h\u00e9sitation.","",""],
+  ["Mettre en place une attribution propre","Ridge a abandonn\u00e9 les insights internes Meta/Google (surestim\u00e9s) pour un outil tiers \u2192 CAC r\u00e9duit de 37 %.","Triple Whale / Northbeam","CAC"],
+  ["Lancer un programme de cr\u00e9ateurs / seeding","Avant que l'influence soit mainstream, Gymshark a b\u00e2ti son arm\u00e9e de micro-cr\u00e9ateurs. Gifting = contenu organique \u00e0 0 \u20ac m\u00e9dia.","",""],
+  ["Diversifier : ajouter un 2e canal payant","Ne d\u00e9pends pas d'un seul canal. Pinterest ROAS 6,2:1 (le + haut social), CPA 7-8 $, fort en maison/mode/beaut\u00e9.","",""],
+  ["Tenir un ROAS \u2265 break-even \u00d7 1,3","Il faut tourner 1,3-1,5\u00d7 au-dessus du seuil d'\u00e9quilibre pour couvrir l'overhead ET d\u00e9gager du profit.","",""]
+ ]},
+{rev:"5K \u2192 20K \u20ac/j",title:"R\u00e9tention & valeur client",sub:"Faire payer plusieurs fois le client d\u00e9j\u00e0 acquis",
+ targets:[["Email % CA","20-40 %"],["Email ROI","36-79\u00d7"],["Rachat","cible 30 %+"]],
+ why:"Gymshark a fait <b>5M\u00a3 en 3 jours par email</b> (BFCM 2022) sur une liste d'1M+. ~60 % du CA DTC vient des clients r\u00e9currents. Un 2e achat sous 60 jours rend le client <b>3\u00d7 plus susceptible</b> de devenir long-terme. C'est le levier le plus rentable.",
+ items:[
+  ["Construire les flows email/SMS automatis\u00e9s","Panier abandonn\u00e9 (1h \u2192 24h \u2192 48h), bienvenue, post-achat, win-back. Email ROI 36-79\u00d7, SMS jusqu'\u00e0 71\u00d7.","Klaviyo","LTV"],
+  ["Cibler la fen\u00eatre des 60 jours post-achat","Le 2e achat sous 60 jours est LA m\u00e9trique de r\u00e9tention. S\u00e9quence d\u00e9di\u00e9e = tactique la plus \u00e0 fort levier.","",""],
+  ["Mettre en place le bundling data-driven","Gymshark optimise en continu les paires (legging \u2192 brassi\u00e8re). Les bundles montent l'AOV de ~31 $ en moyenne.","",""],
+  ["Lancer le cross-sell \u00e0 l'ajout panier","L'ajout panier d\u00e9clenche des suggestions compl\u00e9mentaires, optimis\u00e9es sur la data r\u00e9elle.","",""],
+  ["Instaurer un mod\u00e8le de drops / \u00e9ditions limit\u00e9es","Mod\u00e8le hype-drop fa\u00e7on Supreme : raret\u00e9, urgence, chaque sortie devient un \u00e9v\u00e9nement, pas une transaction.","",""],
+  ["Optimiser le seuil de livraison gratuite","Free shipping d\u00e8s 75 $ chez Gymshark US : pousse m\u00e9caniquement le panier moyen vers le haut.","",""],
+  ["Viser un LTV:CAC de 3:1 minimum (12 mois)","Sous 3:1 tu te bats contre les maths. \u00c0 5:1+ tu peux scaler agressivement : chaque client repaie vite.","",""]
+ ]},
+{rev:"20K \u2192 50K \u20ac/j",title:"Marque & communaut\u00e9",sub:"B\u00e2tir le foss\u00e9 que les concurrents ne peuvent copier",
+ targets:[["Mix brand","investir"],["Canaux","3+"],["Affiliation","10-20 % CA"]],
+ why:"\u00ab Les produits se copient, les marques non. \u00bb Gymshark, Skims, Alo ont une <b>histoire de marque</b> \u00e0 laquelle le client s'identifie au-del\u00e0 du produit. La communaut\u00e9 est le vrai moat \u2014 celui qui fait baisser le CAC futur.",
+ items:[
+  ["Basculer du budget vers le brand","Une fois l'unit economics prouv\u00e9e, investis dans la marque. La pub de marque rend l'acquisition future moins ch\u00e8re.","","Moat"],
+  ["Traiter les clients en co-cr\u00e9ateurs (UGC \u00e0 l'\u00e9chelle)","Gymshark documente le parcours de sa communaut\u00e9. UGC = preuve sociale impossible \u00e0 fabriquer en interne.","",""],
+  ["Cr\u00e9er des moments communautaires (pop-ups, events)","Les pop-ups Gymshark g\u00e9n\u00e8rent des montagnes de contenu organique. L'\u00e9v\u00e9nementiel nourrit le feed.","",""],
+  ["Structurer un programme d'affiliation","65 % des retailers tirent 10-20 % de leur CA annuel des affili\u00e9s. ROI 12-15\u00d7. Int\u00e8gre-le aux cr\u00e9ateurs.","",""],
+  ["Diversifier les canaux (YouTube, Snap, TikTok Shop)","Ridge a diversifi\u00e9 t\u00f4t. TikTok Shop : checkout in-app convertit 3\u00d7 mieux qu'un lien externe, lives \u00e0 5-12 %.","",""],
+  ["Construire la marque sur 2-3 plateformes organiques","20M+ followers cumul\u00e9s chez Gymshark = une port\u00e9e organique qui co\u00fbterait des dizaines de millions en pub.","",""]
+ ]},
+{rev:"50K \u2192 100K \u20ac/j",title:"Scale & infrastructure",sub:"Soutenir le volume sans casser la machine",
+ targets:[["CVR (100M+)","~6,3 %"],["Cart\u2192achat","~32 %"],["Pilotage","quotidien"]],
+ why:"\u00c0 ce palier, Gymshark a investi dans une <b>infrastructure CRM/digitale</b> \u00e0 grande \u00e9chelle et structur\u00e9 une direction. Les marques 100M$+ affichent les meilleurs ratios (CVR 6,3 %, cart-to-purchase 32 %) : l'\u00e9chelle am\u00e9liore la data, la marque et la d\u00e9couverte.",
+ items:[
+  ["B\u00e2tir l'infrastructure data & CRM \u00e0 l'\u00e9chelle","En 2020 Gymshark a massivement investi CRM + digital AVANT de franchir les paliers sup\u00e9rieurs.","","Data"],
+  ["Internationaliser (entrep\u00f4ts r\u00e9gionaux)","Gymshark exp\u00e9die vers 180+ pays via entrep\u00f4ts UK/US/CA/AU. Les US seuls = 250M\u00a3+. D\u00e9lais courts = moins de friction.","",""],
+  ["Multiplier comptes pub & march\u00e9s en parall\u00e8le","400+ pubs actives/jour sur plusieurs march\u00e9s : le volume se g\u00e8re par structure et automatisation, pas par effort.","",""],
+  ["Structurer l'\u00e9quipe & d\u00e9l\u00e9guer l'ex\u00e9cution","Vitesse + sp\u00e9cificit\u00e9 : une petite \u00e9quipe outill\u00e9e bat une grosse \u00e9quipe lente \u2014 mais il faut d\u00e9l\u00e9guer pour tenir le volume.","",""],
+  ["Piloter par dashboard quotidien sur tout le funnel","Les marques qui scalent le + vite v\u00e9rifient la performance chaque jour. Surveille les CPM (ils bougent vite en 2026).","Triple Whale / Polar Analytics",""],
+  ["Optimiser en continu le cart-to-purchase","M\u00e9diane ~24 % (76 % des paniers abandonn\u00e9s). Les 100M+ atteignent 32 %. Chaque point gagn\u00e9 = revenu direct.","",""]
+ ]}
+];
+let state={};let total=0;
+const root=document.getElementById('tiers');
+const itemId=(t,i)=>'t'+t+'i'+i;
+function render(){
+  root.innerHTML='';total=0;
+  TIERS.forEach((tier,t)=>{
+    tier.items.forEach(()=>total++);
+    const doneN=tier.items.filter((_,i)=>state[itemId(t,i)]).length;
+    const complete=doneN===tier.items.length;
+    const el=document.createElement('section');
+    el.className='tier'+(state['open_'+t]?' open':'')+(complete?' complete':'');
+    const targetsHtml=tier.targets.map(tg=>'<div class="target"><span class="target-lab">'+tg[0]+'</span><span class="target-val">'+tg[1]+'</span></div>').join('');
+    const itemsHtml=tier.items.map((it,i)=>{
+      const checked=state[itemId(t,i)]?' checked':'';
+      const tag=it[3]?'<span class="tag">'+it[3]+'</span>':'';
+      const tool=it[2]?'<span class="tool">'+it[2]+'</span>':'';
+      return '<div class="item'+checked+'" data-t="'+t+'" data-i="'+i+'"><span class="box">'+CHECK+'</span><span class="itext"><span class="ilabel">'+it[0]+tag+'</span><span class="idesc">'+it[1]+'</span>'+tool+'</span></div>';
+    }).join('');
+    el.innerHTML='<div class="tier-head" data-toggle="'+t+'"><span class="tier-rev">'+tier.rev+'</span><span class="tier-meta"><span class="tier-title"><span class="check-badge">'+CHECKW+'</span>'+tier.title+'</span><span class="tier-sub">'+tier.sub+'</span></span><span class="tier-prog">'+doneN+'/'+tier.items.length+'</span>'+CHEV+'</div><div class="tier-body"><div class="targets">'+targetsHtml+'</div><p class="tier-why">'+tier.why+'</p>'+itemsHtml+'</div>';
+    root.appendChild(el);
+  });
+  bind();updateProgress();
+}
+function bind(){
+  document.querySelectorAll('[data-toggle]').forEach(h=>{
+    h.addEventListener('click',()=>{
+      const t=h.getAttribute('data-toggle');
+      state['open_'+t]=!state['open_'+t];
+      h.closest('.tier').classList.toggle('open',state['open_'+t]);save();
+    });
+  });
+  document.querySelectorAll('.item').forEach(it=>{
+    it.addEventListener('click',()=>{
+      const t=it.getAttribute('data-t'),i=it.getAttribute('data-i');
+      state[itemId(t,i)]=!state[itemId(t,i)];
+      it.classList.toggle('checked',state[itemId(t,i)]);
+      const tier=TIERS[t];
+      const doneN=tier.items.filter((_,k)=>state[itemId(t,k)]).length;
+      const tierEl=it.closest('.tier');
+      tierEl.querySelector('.tier-prog').textContent=doneN+'/'+tier.items.length;
+      tierEl.classList.toggle('complete',doneN===tier.items.length);
+      save();updateProgress();
+    });
+  });
+}
+function updateProgress(){
+  let done=0,tiersDone=0;
+  TIERS.forEach((tier,t)=>{
+    let d=0;tier.items.forEach((_,i)=>{if(state[itemId(t,i)]){done++;d++}});
+    if(d===tier.items.length)tiersDone++;
+  });
+  const pct=total?Math.round(done/total*100):0;
+  document.getElementById('fill').style.width=pct+'%';
+  document.getElementById('pct').textContent=pct+'%';
+  document.getElementById('ms-done').textContent=done;
+  document.getElementById('ms-tiers').textContent=tiersDone+'/6';
+  document.body.classList.toggle('celebrate',pct===100);
+}
+function save(){try{localStorage.setItem('o100k_v2',JSON.stringify(state))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem('o100k_v2')||'{}')}catch(e){return {}}}
+document.getElementById('reset').addEventListener('click',()=>{
+  if(confirm('R\u00e9initialiser toute la progression de la mission ?')){state={};save();render();}
+});
+state=load();
+if(Object.keys(state).length===0)state['open_0']=true;
+render();
+</script>
+</body>
+</html>
